@@ -1,0 +1,68 @@
+#  5  201  remaining=29  retry-after=-
+#  6  201  remaining=26  retry-after=-
+#  8  201  remaining=23  retry-after=-
+#  2  201  remaining=25  retry-after=-
+#  1  201  remaining=27  retry-after=-
+#  3  201  remaining=28  retry-after=-
+#  7  201  remaining=21  retry-after=-
+# 10  201  remaining=22  retry-after=-
+# 11  201  remaining=20  retry-after=-
+# 12  201  remaining=19  retry-after=-
+#  4  201  remaining=24  retry-after=-
+# 15  201  remaining=18  retry-after=-
+# 16  201  remaining=17  retry-after=-
+# 18  201  remaining=16  retry-after=-
+#  9  201  remaining=15  retry-after=-
+# 22  201  remaining=14  retry-after=-
+# 20  201  remaining=13  retry-after=-
+# 24  201  remaining=12  retry-after=-
+# 23  201  remaining=11  retry-after=-
+# 25  201  remaining=9  retry-after=-
+# 26  201  remaining=10  retry-after=-
+# 27  201  remaining=8  retry-after=-
+# 29  201  remaining=6  retry-after=-
+# 28  201  remaining=7  retry-after=-
+# 13  201  remaining=5  retry-after=-
+# 14  201  remaining=4  retry-after=-
+# 30  201  remaining=3  retry-after=-
+# 34  201  remaining=0  retry-after=-
+# 33  201  remaining=1  retry-after=-
+# 17  201  remaining=2  retry-after=-
+# 31  429  remaining=0  retry-after=1
+# 32  429  remaining=0  retry-after=1
+# 19  429  remaining=0  retry-after=1
+# 35  429  remaining=0  retry-after=1
+# 21  429  remaining=0  retry-after=1
+# 36  429  remaining=0  retry-after=1
+# 38  429  remaining=0  retry-after=1
+# 37  429  remaining=0  retry-after=1
+# 39  429  remaining=0  retry-after=1
+# 41  429  remaining=0  retry-after=1
+# 42  429  remaining=0  retry-after=1
+# 40  429  remaining=0  retry-after=1
+# 43  429  remaining=0  retry-after=1
+# 44  429  remaining=0  retry-after=1
+# 46  429  remaining=0  retry-after=1
+# 45  429  remaining=0  retry-after=1
+# 48  201  remaining=0  retry-after=-
+# 49  429  remaining=0  retry-after=2
+# 51  429  remaining=0  retry-after=2
+# 53  429  remaining=0  retry-after=2
+# 47  429  remaining=0  retry-after=2
+# 50  429  remaining=0  retry-after=2
+# 52  429  remaining=0  retry-after=2
+# 54  429  remaining=0  retry-after=2
+# 55  429  remaining=0  retry-after=2
+# 56  429  remaining=0  retry-after=2
+# 60  429  remaining=0  retry-after=2
+# 59  429  remaining=0  retry-after=2
+# 57  429  remaining=0  retry-after=2
+# 58  429  remaining=0  retry-after=2
+
+Target       https://order-management-api-x2ca.onrender.com
+Date         2026-12-29T21:03:10.268Z
+Requests     60 in 2.7s, concurrency 10
+HTTP 201     31
+HTTP 429     29
+Latency      p50 333ms, p95 1116ms
+Sample 429   {"error":{"code":"rate_limited","message":"Too many write requests. Retry in 1s"},"requestId":"5a33a962-7db3-4fb6-9ed9-f9e010ba6203"}
