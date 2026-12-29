@@ -2,7 +2,7 @@
 
 A small REST API to create, read, update and cancel orders. Built with Node.js, Express and PostgreSQL.
 
-- **Live API:** `REPLACE_WITH_LIVE_URL` (interactive docs at `/docs`)
+- **Live API:** https://order-management-api-x2ca.onrender.com ([interactive docs](https://order-management-api-x2ca.onrender.com/docs))
 - **Postman collection:** [docs/postman_collection.json](docs/postman_collection.json), with responses saved from the live API
 - **Load test output:** [docs/load-test-output.txt](docs/load-test-output.txt)
 - **Part 2, system design:** [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md)
