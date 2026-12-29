@@ -1,0 +1,1514 @@
+{
+  "info": {
+    "name": "Order Management API",
+    "description": "Saved examples were captured from https://order-management-api-x2ca.onrender.com on 2026-12-29T21:02:03.769Z. Set the apiKey variable, then run the requests in order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (pm.info.requestName === 'Create order') pm.collectionVariables.set('idempotencyKey', pm.variables.replaceIn('{{$guid}}'));"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://order-management-api-x2ca.onrender.com"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "shippedOrderId",
+      "value": ""
+    },
+    {
+      "key": "idempotencyKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 from live server",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/health",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "x-request-id",
+              "value": "f93bd990-1934-46cd-b3ab-0a2f34135eac"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:08 GMT"
+            }
+          ],
+          "body": "{\n  \"status\": \"ok\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Create order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{idempotencyKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"INR\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('orderId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "201 from live server",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "d1a085d9-2a78-4945-b284-31c7aead544d"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"INR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ]
+            }
+          },
+          "status": "",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "location",
+              "value": "/api/v1/orders/118b99e7-57e5-4aae-a8c7-6439b3dd44b8"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "30"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "29"
+            },
+            {
+              "key": "x-request-id",
+              "value": "a71eb868-44e6-4ef5-a69f-fe8c23283e65"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:09 GMT"
+            }
+          ],
+          "body": "{\n  \"id\": \"118b99e7-57e5-4aae-a8c7-6439b3dd44b8\",\n  \"status\": \"pending\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"INR\",\n  \"total\": 5998,\n  \"createdAt\": \"2026-12-29T21:03:09.205Z\",\n  \"updatedAt\": \"2026-12-29T21:03:09.205Z\",\n  \"cancelledAt\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "Create order again with same idempotency key (replayed)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{idempotencyKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"INR\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "201 from live server",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "d1a085d9-2a78-4945-b284-31c7aead544d"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"INR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ]
+            }
+          },
+          "status": "",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "location",
+              "value": "/api/v1/orders/118b99e7-57e5-4aae-a8c7-6439b3dd44b8"
+            },
+            {
+              "key": "idempotency-replayed",
+              "value": "true"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "30"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "28"
+            },
+            {
+              "key": "x-request-id",
+              "value": "17a8413e-3dae-4e8b-ba9e-3b1e45dc8be7"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:09 GMT"
+            }
+          ],
+          "body": "{\n  \"id\": \"118b99e7-57e5-4aae-a8c7-6439b3dd44b8\",\n  \"items\": [\n    {\n      \"price\": 1499.5,\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2\n    },\n    {\n      \"price\": 2999,\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1\n    }\n  ],\n  \"total\": 5998,\n  \"status\": \"pending\",\n  \"currency\": \"INR\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"createdAt\": \"2026-12-29T21:03:09.205Z\",\n  \"updatedAt\": \"2026-12-29T21:03:09.205Z\",\n  \"cancelledAt\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "Same idempotency key, different body",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{idempotencyKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"USD\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "422 from live server",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "d1a085d9-2a78-4945-b284-31c7aead544d"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"USD\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ]
+            }
+          },
+          "status": "",
+          "code": 422,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "30"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "27"
+            },
+            {
+              "key": "x-request-id",
+              "value": "ce7c0737-5232-43d5-836b-70c40caf0063"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:10 GMT"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"code\": \"idempotency_key_reused\",\n    \"message\": \"This Idempotency-Key was already used with a different request body\"\n  },\n  \"requestId\": \"ce7c0737-5232-43d5-836b-70c40caf0063\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get order",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders/{{orderId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders",
+            "{{orderId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 from live server",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders/118b99e7-57e5-4aae-a8c7-6439b3dd44b8",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "118b99e7-57e5-4aae-a8c7-6439b3dd44b8"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "x-request-id",
+              "value": "cd9b4344-7fb5-45f8-b709-3d6d753cbbdb"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:10 GMT"
+            }
+          ],
+          "body": "{\n  \"id\": \"118b99e7-57e5-4aae-a8c7-6439b3dd44b8\",\n  \"status\": \"pending\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"INR\",\n  \"total\": 5998,\n  \"createdAt\": \"2026-12-29T21:03:09.205Z\",\n  \"updatedAt\": \"2026-12-29T21:03:09.205Z\",\n  \"cancelledAt\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "List orders",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders?status=pending&limit=5",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "pending"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 from live server",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders?status=pending&limit=5",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "pending"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "x-request-id",
+              "value": "5ed47580-d1b1-42c7-bd4f-9cda18337646"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:10 GMT"
+            }
+          ],
+          "body": "{\n  \"data\": [\n    {\n      \"id\": \"118b99e7-57e5-4aae-a8c7-6439b3dd44b8\",\n      \"status\": \"pending\",\n      \"customer\": {\n        \"name\": \"Asha Verma\",\n        \"email\": \"asha@example.com\"\n      },\n      \"items\": [\n        {\n          \"product\": \"Silk scarf\",\n          \"quantity\": 2,\n          \"price\": 1499.5\n        },\n        {\n          \"product\": \"Linen shirt\",\n          \"quantity\": 1,\n          \"price\": 2999\n        }\n      ],\n      \"currency\": \"INR\",\n      \"total\": 5998,\n      \"createdAt\": \"2026-12-29T21:03:09.205Z\",\n      \"updatedAt\": \"2026-12-29T21:03:09.205Z\",\n      \"cancelledAt\": null\n    }\n  ],\n  \"pagination\": {\n    \"limit\": 5,\n    \"offset\": 0,\n    \"hasMore\": false\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update items",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 3,\n      \"price\": 1499.5\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders/{{orderId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders",
+            "{{orderId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 from live server",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 3,\n      \"price\": 1499.5\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders/118b99e7-57e5-4aae-a8c7-6439b3dd44b8",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "118b99e7-57e5-4aae-a8c7-6439b3dd44b8"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "30"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "26"
+            },
+            {
+              "key": "x-request-id",
+              "value": "46b3babe-fbf4-4226-9e16-356b19a9191a"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:11 GMT"
+            }
+          ],
+          "body": "{\n  \"id\": \"118b99e7-57e5-4aae-a8c7-6439b3dd44b8\",\n  \"status\": \"pending\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 3,\n      \"price\": 1499.5\n    }\n  ],\n  \"currency\": \"INR\",\n  \"total\": 4498.5,\n  \"createdAt\": \"2026-12-29T21:03:09.205Z\",\n  \"updatedAt\": \"2026-12-29T21:03:11.026Z\",\n  \"cancelledAt\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "Mark as paid",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"paid\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders/{{orderId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders",
+            "{{orderId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 from live server",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"paid\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders/118b99e7-57e5-4aae-a8c7-6439b3dd44b8",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "118b99e7-57e5-4aae-a8c7-6439b3dd44b8"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "30"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "26"
+            },
+            {
+              "key": "x-request-id",
+              "value": "0a1c78cc-6d7c-4a31-8018-db6d82fa98bb"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:11 GMT"
+            }
+          ],
+          "body": "{\n  \"id\": \"118b99e7-57e5-4aae-a8c7-6439b3dd44b8\",\n  \"status\": \"paid\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 3,\n      \"price\": 1499.5\n    }\n  ],\n  \"currency\": \"INR\",\n  \"total\": 4498.5,\n  \"createdAt\": \"2026-12-29T21:03:09.205Z\",\n  \"updatedAt\": \"2026-12-29T21:03:11.334Z\",\n  \"cancelledAt\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "Cancel order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders/{{orderId}}/cancel",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders",
+            "{{orderId}}",
+            "cancel"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 from live server",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders/118b99e7-57e5-4aae-a8c7-6439b3dd44b8/cancel",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "118b99e7-57e5-4aae-a8c7-6439b3dd44b8",
+                "cancel"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "30"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "25"
+            },
+            {
+              "key": "x-request-id",
+              "value": "6004b56d-4f23-4368-b1e9-21803cc7f8e1"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:11 GMT"
+            }
+          ],
+          "body": "{\n  \"id\": \"118b99e7-57e5-4aae-a8c7-6439b3dd44b8\",\n  \"status\": \"cancelled\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 3,\n      \"price\": 1499.5\n    }\n  ],\n  \"currency\": \"INR\",\n  \"total\": 4498.5,\n  \"createdAt\": \"2026-12-29T21:03:09.205Z\",\n  \"updatedAt\": \"2026-12-29T21:03:11.655Z\",\n  \"cancelledAt\": \"2026-12-29T21:03:11.655Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Create a second order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"INR\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('shippedOrderId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "201 from live server",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"INR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ]
+            }
+          },
+          "status": "",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "location",
+              "value": "/api/v1/orders/a0b616be-d7f4-4c0d-b854-9171d480306c"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "30"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "24"
+            },
+            {
+              "key": "x-request-id",
+              "value": "c09efcf0-f836-478e-a7d9-f9bd02107327"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:12 GMT"
+            }
+          ],
+          "body": "{\n  \"id\": \"a0b616be-d7f4-4c0d-b854-9171d480306c\",\n  \"status\": \"pending\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"INR\",\n  \"total\": 5998,\n  \"createdAt\": \"2026-12-29T21:03:11.990Z\",\n  \"updatedAt\": \"2026-12-29T21:03:11.990Z\",\n  \"cancelledAt\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "Second order: paid",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"paid\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders/{{shippedOrderId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders",
+            "{{shippedOrderId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 from live server",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"paid\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders/a0b616be-d7f4-4c0d-b854-9171d480306c",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "a0b616be-d7f4-4c0d-b854-9171d480306c"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "30"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "23"
+            },
+            {
+              "key": "x-request-id",
+              "value": "09822d72-b2af-49bc-bf74-e8c818d46d49"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:12 GMT"
+            }
+          ],
+          "body": "{\n  \"id\": \"a0b616be-d7f4-4c0d-b854-9171d480306c\",\n  \"status\": \"paid\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"INR\",\n  \"total\": 5998,\n  \"createdAt\": \"2026-12-29T21:03:11.990Z\",\n  \"updatedAt\": \"2026-12-29T21:03:12.332Z\",\n  \"cancelledAt\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "Second order: shipped",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"shipped\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders/{{shippedOrderId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders",
+            "{{shippedOrderId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 from live server",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"shipped\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders/a0b616be-d7f4-4c0d-b854-9171d480306c",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "a0b616be-d7f4-4c0d-b854-9171d480306c"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "30"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "22"
+            },
+            {
+              "key": "x-request-id",
+              "value": "cf284718-67be-4cc1-8e3d-dcc28fc2c606"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:12 GMT"
+            }
+          ],
+          "body": "{\n  \"id\": \"a0b616be-d7f4-4c0d-b854-9171d480306c\",\n  \"status\": \"shipped\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"INR\",\n  \"total\": 5998,\n  \"createdAt\": \"2026-12-29T21:03:11.990Z\",\n  \"updatedAt\": \"2026-12-29T21:03:12.658Z\",\n  \"cancelledAt\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "Error: cancel a shipped order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders/{{shippedOrderId}}/cancel",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders",
+            "{{shippedOrderId}}",
+            "cancel"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "409 from live server",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders/a0b616be-d7f4-4c0d-b854-9171d480306c/cancel",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "a0b616be-d7f4-4c0d-b854-9171d480306c",
+                "cancel"
+              ]
+            }
+          },
+          "status": "",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "30"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "21"
+            },
+            {
+              "key": "x-request-id",
+              "value": "9d214c3e-2d01-42bf-8467-2ef11dfe2552"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:13 GMT"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"code\": \"invalid_status_transition\",\n    \"message\": \"Cannot change an order from 'shipped' to 'cancelled'\"\n  },\n  \"requestId\": \"9d214c3e-2d01-42bf-8467-2ef11dfe2552\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Error: missing API key",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"INR\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "401 from live server",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 1499.5\n    },\n    {\n      \"product\": \"Linen shirt\",\n      \"quantity\": 1,\n      \"price\": 2999\n    }\n  ],\n  \"currency\": \"INR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ]
+            }
+          },
+          "status": "",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "30"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "29"
+            },
+            {
+              "key": "x-request-id",
+              "value": "5de9cbf6-ec88-4c47-9c29-901111dc6260"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:13 GMT"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"A valid X-API-Key header is required\"\n  },\n  \"requestId\": \"5de9cbf6-ec88-4c47-9c29-901111dc6260\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Error: invalid body",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"\",\n    \"email\": \"nope\"\n  },\n  \"items\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "400 from live server",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"\",\n    \"email\": \"nope\"\n  },\n  \"items\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ]
+            }
+          },
+          "status": "",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "30"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "21"
+            },
+            {
+              "key": "x-request-id",
+              "value": "5cb17e47-139a-4cdf-9d26-ca76628053c7"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:13 GMT"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"Request validation failed\",\n    \"details\": [\n      {\n        \"field\": \"customer.name\",\n        \"message\": \"Too small: expected string to have >=1 characters\"\n      },\n      {\n        \"field\": \"customer.email\",\n        \"message\": \"Invalid email address\"\n      },\n      {\n        \"field\": \"items\",\n        \"message\": \"Too small: expected array to have >=1 items\"\n      }\n    ]\n  },\n  \"requestId\": \"5cb17e47-139a-4cdf-9d26-ca76628053c7\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Error: order not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders/00000000-0000-4000-8000-000000000000",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders",
+            "00000000-0000-4000-8000-000000000000"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "404 from live server",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://order-management-api-x2ca.onrender.com/api/v1/orders/00000000-0000-4000-8000-000000000000",
+              "host": [
+                "https://order-management-api-x2ca.onrender.com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "00000000-0000-4000-8000-000000000000"
+              ]
+            }
+          },
+          "status": "",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "x-request-id",
+              "value": "0ae6a051-ff7b-4d6e-a07a-26c0f7970b0c"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 21:03:14 GMT"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"code\": \"order_not_found\",\n    \"message\": \"No order with id 00000000-0000-4000-8000-000000000000\"\n  },\n  \"requestId\": \"0ae6a051-ff7b-4d6e-a07a-26c0f7970b0c\"\n}"
+        }
+      ]
+    }
+  ]
+}
